@@ -49,7 +49,7 @@
 环境：JDK 17、Android SDK（compileSdk 34）、Gradle 8.7 / AGP 8.1.0。
 
 ```bash
-git clone https://github.com/<your-name>/YaotaWeather.git
+git clone https://github.com/f98126/YaotaWeather.git
 cd YaotaWeather
 # 在根目录新建 local.properties，写上自己的 SDK 路径
 # sdk.dir=/path/to/Android/Sdk

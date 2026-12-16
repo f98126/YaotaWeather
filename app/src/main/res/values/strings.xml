@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">宇帆天气</string>
+    <string name="widget_desc_4x2">最近 5 小时天气与温度曲线（4×2）</string>
+    <string name="widget_desc_2x2">最近 5 小时天气与温度曲线（2×2）</string>
+    <string name="widget_desc_4x1">一行天气：当前温度 + 最近 5 小时（4×1）</string>
+</resources>

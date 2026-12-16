@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 联网取天气数据 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 定位：拿当前所在区县/街道（不授权也能手动选城市） -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- 通知栏常驻天气（可选功能） -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 开机后重排刷新闹钟 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.YuFanWeather">
+
+        <activity
+            android:name=".WeatherActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 桌面小组件 4×2 -->
+        <receiver
+            android:name=".WeatherWidget"
+            android:exported="false"
+            android:label="宇帆天气 4×2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.yufan.weather.WIDGET_REFRESH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_weather_4x2_info" />
+        </receiver>
+
+        <!-- 桌面小组件 2×2 -->
+        <receiver
+            android:name=".WeatherWidget22"
+            android:exported="false"
+            android:label="宇帆天气 2×2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_weather_2x2_info" />
+        </receiver>
+
+        <!-- 桌面小组件 4×1 -->
+        <receiver
+            android:name=".WeatherWidget41"
+            android:exported="false"
+            android:label="宇帆天气 4×1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_weather_4x1_info" />
+        </receiver>
+
+        <!-- 组件 5 分钟心跳 -->
+        <receiver
+            android:name=".WidgetTick"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.yufan.weather.WIDGET_TICK" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 通知栏定时刷新（30 分钟）+ 开机重排 -->
+        <receiver
+            android:name=".WeatherTick"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.yufan.weather.WEATHER_TICK" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>

@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 本地签名（不提交）：工程根目录放 keystore.properties + yufan-weather.jks 即可 release 直装；
+// 没有这两个文件时按未签名处理，照样能 assembleDebug。
+def ksFile = rootProject.file('keystore.properties')
+def hasKs = ksFile.exists()
+def ksProps = new Properties()
+if (hasKs) {
+    ksFile.withInputStream { ksProps.load(it) }
+}
+
+android {
+    namespace 'com.yufan.weather'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.yufan.weather"
+        minSdk 24
+        targetSdk 33
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        if (hasKs) {
+            yufan {
+                storeFile rootProject.file(ksProps['storeFile'])
+                storePassword ksProps['storePassword']
+                keyAlias ksProps['keyAlias']
+                keyPassword ksProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (hasKs) signingConfig signingConfigs.yufan
+        }
+        release {
+            if (hasKs) signingConfig signingConfigs.yufan
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "YaotaWeather_${variant.name}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+}

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/w_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="天气背景"
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/w_city"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="韶关"
+            android:textColor="#6B7A99"
+            android:textSize="10sp" />
+
+        <ImageView
+            android:id="@+id/w_icon"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginTop="1dp"
+            android:contentDescription="天气图标"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_wx_2" />
+
+        <TextView
+            android:id="@+id/w_temp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:text="--°"
+            android:textColor="#1B2340"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/w_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="#3A4A6B"
+            android:textSize="9sp" />
+
+        <ImageView
+            android:id="@+id/w_spark"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="2dp"
+            android:layout_weight="1"
+            android:contentDescription="最近 5 小时"
+            android:scaleType="fitXY" />
+
+        <TextView
+            android:id="@+id/w_tip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:gravity="center_horizontal"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="#6B7A99"
+            android:textSize="8sp" />
+
+        <TextView
+            android:id="@+id/w_extra"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center_horizontal"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="#93A2BF"
+            android:textSize="7sp" />
+    </LinearLayout>
+</FrameLayout>

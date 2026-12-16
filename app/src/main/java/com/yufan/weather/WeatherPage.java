@@ -84,6 +84,7 @@ public class WeatherPage extends ScrollView {
     private boolean dailyCurveView;      // false = 列表，true = 曲线
     private boolean dailyExpanded;       // 列表是否已展开到 15 天
     private TextView tvMore;
+    private TextView tvChartTitle;
     private MoonArc arc;
     private TextView vSunrise, vSunset, vMoonrise, vMoonset;
     private TextView tvLunarDay, tvLunarDate, tvYi, tvJi;
@@ -506,7 +507,8 @@ public class WeatherPage extends ScrollView {
         LinearLayout head = new LinearLayout(ctx);
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.addView(tv("24小时预报", 16, TEXT_MAIN, true));
+        tvChartTitle = tv(show48 ? "48小时预报" : "24小时预报", 16, TEXT_MAIN, true);
+        head.addView(tvChartTitle);
         TextView tag = pill("曲线", 0xFFFFFFFF, TEXT_SUB);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(24));
         tlp.leftMargin = dp(8);
@@ -516,7 +518,14 @@ public class WeatherPage extends ScrollView {
         tvMore.setOnClickListener(v -> {
             show48 = !show48;
             tvMore.setText(show48 ? "收起 ›" : "更多 ›");
-            if (bundle != null) chart.setData(hoursFor(bundle, show48 ? 48 : 24));
+            chart.setColWidth(show48 ? 22f : 35f);   // 48 小时压窄列宽，一屏能多看几列
+            if (bundle != null) {
+                List<WeatherApi.Hour> hs = hoursFor(bundle, show48 ? 48 : 24);
+                chart.setData(hs);
+                int n = hs.size();
+                tvChartTitle.setText(n > 24 ? n + "小时预报" : "24小时预报");
+                if (show48 && n <= 24) toast("当前数据源只提供 24 小时逐时数据");
+            }
         });
         head.addView(tvMore);
         card.addView(head);
@@ -1023,7 +1032,12 @@ public class WeatherPage extends ScrollView {
         fillDayCard(cardTom, "明天", dayAt(b, 1));
 
         // 24 小时
-        chart.setData(hoursFor(b, show48 ? 48 : 24));
+        chart.setColWidth(show48 ? 22f : 35f);
+        List<WeatherApi.Hour> hs = hoursFor(b, show48 ? 48 : 24);
+        chart.setData(hs);
+        if (tvChartTitle != null) {
+            tvChartTitle.setText(hs.size() > 24 ? hs.size() + "小时预报" : "24小时预报");
+        }
 
         // 15 天（中国天气网只给 5 天，标题跟着变）
         int shownDays = futureDays(b).size();

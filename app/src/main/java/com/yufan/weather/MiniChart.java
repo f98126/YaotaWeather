@@ -176,9 +176,15 @@ public class MiniChart extends View {
         invalidate();
     }
 
-    /** 兼容旧调用：列宽已按参考图固定 35dp */
-    public void setSliceWidth(float dpVal) {
+    /** 改列宽：24 小时用 35dp（参考图原样），48 小时压到 22dp，一屏能多看几列 */
+    public void setColWidth(float dpVal) {
+        sliceW = dp(dpVal);
         invalidate();
+    }
+
+    /** 兼容旧调用 */
+    public void setSliceWidth(float dpVal) {
+        setColWidth(dpVal);
     }
 
     @Override
